@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Hug System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            background-color: #ffeef2;
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(255, 107, 157, 0.2);
+            text-align: center;
+            width: 350px;
+            border: 6px solid #fff;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: #ff6b9d;
+            font-size: 22px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .status-badge {
+            background: #ffecf1;
+            color: #ff6b9d;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+            border: 1px solid #ffccd5;
+        }
+
+        .gif-container {
+            width: 100%;
+            min-height: 250px;
+            background: #fff;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        #teddy-gif {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            display: none; /* Hidden until button click */
+        }
+
+        /* The "Loading" bear before she clicks */
+        #placeholder-bear {
+            width: 100px;
+            opacity: 0.5;
+        }
+
+        button {
+            background-color: #ff6b9d;
+            color: white;
+            border: none;
+            padding: 18px 0;
+            font-family: 'Fredoka One', cursive;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #d14d7a;
+            transition: all 0.2s;
+            width: 100%;
+            text-transform: uppercase;
+        }
+
+        button:hover { background-color: #ff85af; }
+
+        button:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #d14d7a;
+        }
+
+        .heart {
+            position: fixed;
+            font-size: 25px;
+            pointer-events: none;
+            animation: floatUp 4s linear forwards;
+            z-index: 100;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="status-badge">🚨 CRITICAL HUG DEFICIT DETECTED</div>
+        <h1 id="main-text">Inbound Hug for My Favorite Human</h1>
+        
+        <div class="gif-container">
+            <!-- This is the GIF you requested -->
+            <img id="teddy-gif" src="https://gifdb.com/images/high/milk-and-mocha-bear-hug-pwojo4fr0kgawvuy.gif" alt="Teddy Hug">
+            <!-- Simple placeholder icon -->
+            <div id="placeholder-bear">📦<br><small>HUG INSIDE</small></div>
+        </div>
+
+        <button id="hug-btn" onclick="activateHug()">Authorize Hug Deployment</button>
+        <p id="bottom-msg" style="margin-top: 15px; color: #888; font-size: 13px;">Missing you status: 100%</p>
+    </div>
+
+    <script>
+        function activateHug() {
+            const gif = document.getElementById('teddy-gif');
+            const placeholder = document.getElementById('placeholder-bear');
+            const btn = document.getElementById('hug-btn');
+            const mainText = document.getElementById('main-text');
+            const badge = document.querySelector('.status-badge');
+
+            // 1. Show the GIF you chose
+            gif.style.display = 'block';
+            placeholder.style.display = 'none';
+
+            // 2. Change Text to something funny
+            mainText.innerText = "HUG DEPLOYED SUCCESSFULLY!";
+            badge.innerText = "✅ SYSTEM STATUS: RECOVERING";
+            badge.style.background = "#e7ffeb";
+            badge.style.color = "#2d6a4f";
+            badge.style.borderColor = "#b7e4c7";
+
+            // 3. Update Button
+            btn.innerText = "I LOVE YOU!";
+            btn.style.backgroundColor = "#ff4d6d";
+
+            // 4. Confetti Celebration
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+
+            // 5. Spawn floating hearts
+            for(let i=0; i<25; i++) {
+                setTimeout(createHeart, i * 150);
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = ['❤️', '💖', '💝', '💕'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.bottom = '-50px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
